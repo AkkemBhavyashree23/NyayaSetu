@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Awareness | NyayaSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #fffcf6;
+    color: #292522;
+}
+
+header {
+    background: #702b38;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e3bd72;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    background: #702b38;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    color: #e3bd72;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 35px;
+    line-height: 1.8;
+}
+
+.topics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #eadfce;
+    border-top: 5px solid #702b38;
+    border-radius: 8px;
+    padding: 23px;
+}
+
+.card h3 {
+    color: #702b38;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.card button {
+    background: #702b38;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.card button:hover {
+    background: #4d1e29;
+}
+
+.details {
+    display: none;
+    background: #f5ebdd;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.details p {
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #4d1e29;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚖ NyayaSetu</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rights.html">Rights</a>
+        <a href="dictionary.html">Dictionary</a>
+        <a href="awareness.html">Awareness</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Legal Awareness Library</h1>
+    <p>Understand your rights. Stay informed. Make better decisions.</p>
+</section>
+
+<main class="container">
+
+<div class="intro">
+    <h2>Explore Important Legal Topics</h2>
+    <p>
+        Learn about everyday legal issues through simple explanations,
+        practical examples and detailed information.
+    </p>
+</div>
+
+<div class="topics">
+
+<div class="card">
+    <h3>🛒 Consumer Rights</h3>
+    <p>Learn about your rights as a consumer when purchasing goods and services.</p>
+    <button onclick="toggleDetails(0)">Learn More</button>
+    <div class="details" id="detail0">
+        <p><strong>Simple explanation:</strong> Consumers have protections when buying products or using services.</p>
+        <p><strong>Detailed explanation:</strong> Consumer protection law addresses issues such as defective goods, deficient services, unfair trade practices and misleading advertisements.</p>
+        <p><strong>Example:</strong> If a product is defective, you may have a right to seek an appropriate remedy under applicable consumer law.</p>
+        <p><strong>Remember:</strong> Keep bills, receipts and relevant communication as proof of purchase.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>👩 Women's Legal Rights</h3>
+    <p>Understand legal protections relating to women's safety, equality and dignity.</p>
+    <button onclick="toggleDetails(1)">Learn More</button>
+    <div class="details" id="detail1">
+        <p><strong>Simple explanation:</strong> Indian law provides protections for women's equality, safety and dignity.</p>
+        <p><strong>Detailed explanation:</strong> Legal protections cover areas including workplace sexual harassment, domestic violence, equal opportunities and protection against specified offences.</p>
+        <p><strong>Example:</strong> Women employees are protected by laws addressing sexual harassment at the workplace.</p>
+        <p><strong>Remember:</strong> The National Commission for Women and appropriate legal services authorities provide information and assistance.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🧒 Children's Rights</h3>
+    <p>Explore children's rights to education, protection and development.</p>
+    <button onclick="toggleDetails(2)">Learn More</button>
+    <div class="details" id="detail2">
+        <p><strong>Simple explanation:</strong> Children are entitled to important protections for their safety, education and development.</p>
+        <p><strong>Detailed explanation:</strong> Indian law provides protections concerning education, child labour, exploitation and child welfare.</p>
+        <p><strong>Example:</strong> The Right to Education framework provides free and compulsory elementary education for children aged 6 to 14.</p>
+        <p><strong>Remember:</strong> Child protection concerns can be reported to appropriate child protection authorities.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🔐 Cybercrime Awareness</h3>
+    <p>Learn how to recognise online fraud, identity theft and digital threats.</p>
+    <button onclick="toggleDetails(3)">Learn More</button>
+    <div class="details" id="detail3">
+        <p><strong>Simple explanation:</strong> Cybercrime involves unlawful activities carried out using computers, networks or digital devices.</p>
+        <p><strong>Detailed explanation:</strong> Examples include online financial fraud, identity theft, unauthorised access and certain forms of online harassment.</p>
+        <p><strong>Example:</strong> Never share your OTP, banking password or confidential login information with strangers.</p>
+        <p><strong>Remember:</strong> In India, cybercrime complaints can be submitted through the official National Cyber Crime Reporting Portal. The cyber financial fraud helpline is 1930.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>👷 Labour Rights</h3>
+    <p>Understand basic workplace protections and employee rights.</p>
+    <button onclick="toggleDetails(4)">Learn More</button>
+    <div class="details" id="detail4">
+        <p><strong>Simple explanation:</strong> Labour laws establish protections and responsibilities in employment relationships.</p>
+        <p><strong>Detailed explanation:</strong> Applicable labour laws address matters such as wages, working conditions, workplace safety and certain social security benefits.</p>
+        <p><strong>Example:</strong> Employees may have legal remedies when an employer fails to meet applicable wage obligations.</p>
+        <p><strong>Remember:</strong> Employment protections depend on the applicable law and type of employment.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🏠 Property and Tenancy</h3>
+    <p>Learn about basic property ownership and rental-related legal concepts.</p>
+    <button onclick="toggleDetails(5)">Learn More</button>
+    <div class="details" id="detail5">
+        <p><strong>Simple explanation:</strong> Property and tenancy laws regulate certain rights and responsibilities of owners, buyers and tenants.</p>
+        <p><strong>Detailed explanation:</strong> Relevant legal matters include ownership documents, registration, rental agreements, deposits and disputes between landlords and tenants.</p>
+        <p><strong>Example:</strong> A written rental agreement can help clarify rent, duration, deposit and responsibilities.</p>
+        <p><strong>Remember:</strong> Property laws and procedures can vary by state.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>🚦 Traffic Rules and Road Safety</h3>
+    <p>Understand road safety responsibilities and basic traffic regulations.</p>
+    <button onclick="toggleDetails(6)">Learn More</button>
+    <div class="details" id="detail6">
+        <p><strong>Simple explanation:</strong> Traffic rules help protect road users and reduce accidents.</p>
+        <p><strong>Detailed explanation:</strong> Motor vehicle laws cover driving licences, vehicle registration, road signs, safety requirements and traffic violations.</p>
+        <p><strong>Example:</strong> Drivers must follow applicable speed limits and traffic signals.</p>
+        <p><strong>Remember:</strong> Always follow current traffic regulations and wear appropriate safety equipment.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>⚖ Basic Legal Procedures</h3>
+    <p>Understand general concepts involved in approaching legal authorities.</p>
+    <button onclick="toggleDetails(7)">Learn More</button>
+    <div class="details" id="detail7">
+        <p><strong>Simple explanation:</strong> Legal procedures are the formal steps followed when dealing with legal matters.</p>
+        <p><strong>Detailed explanation:</strong> These may include filing complaints, submitting applications, attending hearings and approaching courts or relevant authorities.</p>
+        <p><strong>Example:</strong> A person seeking to report an offence may approach the appropriate police authority.</p>
+        <p><strong>Remember:</strong> The correct procedure depends on the nature of the matter and applicable law.</p>
+    </div>
+</div>
+
+</div>
+</main>
+
+<footer>
+    NyayaSetu | Bridging the gap between citizens and legal awareness.
+    <br>Educational information only. Not a substitute for professional legal advice.
+</footer>
+
+<script>
+function toggleDetails(number) {
+    let section = document.getElementById("detail" + number);
+
+    if (section.style.display === "block") {
+        section.style.display = "none";
+    } else {
+        section.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

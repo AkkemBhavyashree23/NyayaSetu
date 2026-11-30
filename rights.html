@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamental Rights | NyayaSetu</title>
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #fffcf6;
+    color: #292522;
+}
+
+header {
+    background: #702b38;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo { color: #e3bd72; font-size: 25px; font-weight: bold; }
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    background: #702b38;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 { color: #e3bd72; margin-bottom: 15px; }
+
+.hero p { line-height: 1.7; }
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.intro {
+    text-align: center;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.rights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #eadfce;
+    border-top: 5px solid #702b38;
+    border-radius: 8px;
+    padding: 23px;
+}
+
+.card h3 { color: #702b38; margin-bottom: 12px; }
+
+.article {
+    color: #946b2b;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card p {
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+button {
+    background: #702b38;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.details {
+    display: none;
+    background: #f5ebdd;
+    padding: 14px;
+    border-radius: 5px;
+    margin-top: 12px;
+}
+
+footer {
+    background: #4d1e29;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚖ NyayaSetu</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dictionary.html">Dictionary</a>
+        <a href="rights.html">Fundamental Rights</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Fundamental Rights</h1>
+    <p>Know your constitutional rights. Understand your protections.</p>
+</section>
+
+<main class="container">
+
+<div class="intro">
+    <h2>Rights Guaranteed by the Indian Constitution</h2>
+    <p>
+        Part III of the Constitution of India contains Fundamental Rights.
+        These rights protect individual liberty, equality and dignity.
+    </p>
+</div>
+
+<div class="rights">
+
+<div class="card">
+    <h3>Right to Equality</h3>
+    <div class="article">Articles 14–18</div>
+    <p><strong>Simple explanation:</strong> Everyone is entitled to equality before the law and equal protection of the laws.</p>
+    <button onclick="toggleDetails(0)">Learn More</button>
+    <div class="details" id="detail0">
+        <p><strong>Detailed explanation:</strong> Article 14 guarantees equality before the law and equal protection of the laws. Articles 15–18 address discrimination, equality of opportunity in public employment, untouchability and titles.</p>
+        <p><strong>Example:</strong> The State cannot deny equal legal protection to a person merely because of their background.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Right to Freedom</h3>
+    <div class="article">Articles 19–22</div>
+    <p><strong>Simple explanation:</strong> Protects important freedoms and certain safeguards concerning personal liberty.</p>
+    <button onclick="toggleDetails(1)">Learn More</button>
+    <div class="details" id="detail1">
+        <p><strong>Detailed explanation:</strong> These provisions include specified freedoms under Article 19, protections in criminal matters under Article 20, life and personal liberty under Article 21, education for children aged 6–14 under Article 21A, and safeguards concerning arrest and detention under Article 22.</p>
+        <p><strong>Example:</strong> Article 19 protects specified freedoms, subject to constitutionally permitted reasonable restrictions.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Right Against Exploitation</h3>
+    <div class="article">Articles 23–24</div>
+    <p><strong>Simple explanation:</strong> Prohibits human trafficking, forced labour and certain forms of child labour.</p>
+    <button onclick="toggleDetails(2)">Learn More</button>
+    <div class="details" id="detail2">
+        <p><strong>Detailed explanation:</strong> Article 23 prohibits trafficking in human beings, begar and other similar forms of forced labour. Article 24 prohibits employment of children below 14 years in factories, mines and other hazardous employment.</p>
+        <p><strong>Example:</strong> A person cannot lawfully be forced to work without freedom under conditions prohibited by Article 23.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Right to Freedom of Religion</h3>
+    <div class="article">Articles 25–28</div>
+    <p><strong>Simple explanation:</strong> Protects freedom of conscience and specified religious freedoms.</p>
+    <button onclick="toggleDetails(3)">Learn More</button>
+    <div class="details" id="detail3">
+        <p><strong>Detailed explanation:</strong> These articles protect freedom of conscience and the right to profess, practise and propagate religion, subject to constitutional limitations. They also address religious affairs, taxation for religious promotion and religious instruction in certain institutions.</p>
+        <p><strong>Example:</strong> A person has constitutional protection to practise their religion, subject to public order, morality, health and other constitutional provisions.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Cultural and Educational Rights</h3>
+    <div class="article">Articles 29–30</div>
+    <p><strong>Simple explanation:</strong> Protects specified cultural and educational interests of minorities.</p>
+    <button onclick="toggleDetails(4)">Learn More</button>
+    <div class="details" id="detail4">
+        <p><strong>Detailed explanation:</strong> Article 29 protects the interests of sections of citizens having a distinct language, script or culture. Article 30 gives religious and linguistic minorities the right to establish and administer educational institutions of their choice.</p>
+        <p><strong>Example:</strong> A linguistic minority can establish an educational institution subject to applicable laws.</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Right to Constitutional Remedies</h3>
+    <div class="article">Article 32</div>
+    <p><strong>Simple explanation:</strong> Allows people to approach the Supreme Court to enforce Fundamental Rights.</p>
+    <button onclick="toggleDetails(5)">Learn More</button>
+    <div class="details" id="detail5">
+        <p><strong>Detailed explanation:</strong> Article 32 guarantees the right to move the Supreme Court for enforcement of Fundamental Rights. The Court may issue constitutional writs for this purpose.</p>
+        <p><strong>Example:</strong> A person may approach the Supreme Court under Article 32 when a Fundamental Right is violated.</p>
+    </div>
+</div>
+
+</div>
+</main>
+
+<footer>
+    NyayaSetu | Bridging the gap between citizens and legal awareness.
+    <br>Educational information only. Not a substitute for legal advice.
+</footer>
+
+<script>
+function toggleDetails(number) {
+    let section = document.getElementById("detail" + number);
+
+    if (section.style.display === "block") {
+        section.style.display = "none";
+    } else {
+        section.style.display = "block";
+    }
+}
+</script>
+
+</body>
+</html>

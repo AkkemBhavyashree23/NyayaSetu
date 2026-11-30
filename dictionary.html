@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Dictionary | NyayaSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #fffcf6;
+    color: #292522;
+}
+
+header {
+    background: #702b38;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e3bd72;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+.hero {
+    background: #702b38;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    color: #e3bd72;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.search {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #c69a45;
+    border-radius: 8px;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.terms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.term {
+    background: white;
+    border: 1px solid #eadfce;
+    border-left: 5px solid #702b38;
+    border-radius: 8px;
+    padding: 22px;
+}
+
+.term h3 {
+    color: #702b38;
+    margin-bottom: 12px;
+}
+
+.term p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.term strong {
+    color: #805d25;
+}
+
+footer {
+    background: #4d1e29;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+button {
+    background: #c69a45;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚖ NyayaSetu</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dictionary.html">Dictionary</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Legal Dictionary</h1>
+    <p>Know the words before you learn the law.</p>
+    <p>Understand legal terminology in simple language.</p>
+</section>
+
+<main class="container">
+
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search a legal term..."
+        oninput="searchTerms()"
+    >
+
+    <div class="terms" id="terms">
+
+        <div class="term">
+            <h3>1. Constitution</h3>
+            <p><strong>Simple meaning:</strong> The supreme law of a country.</p>
+            <p><strong>Detailed meaning:</strong> A framework that establishes government institutions, their powers and the rights of citizens.</p>
+        </div>
+
+        <div class="term">
+            <h3>2. Plaintiff</h3>
+            <p><strong>Simple meaning:</strong> A person who brings a civil case to court.</p>
+            <p><strong>Detailed meaning:</strong> The party who starts a civil lawsuit seeking a legal remedy.</p>
+        </div>
+
+        <div class="term">
+            <h3>3. Defendant</h3>
+            <p><strong>Simple meaning:</strong> A person against whom a case is brought.</p>
+            <p><strong>Detailed meaning:</strong> In civil proceedings, the party against whom a claim is made. The term also has specific use in criminal proceedings.</p>
+        </div>
+
+        <div class="term">
+            <h3>4. Petitioner</h3>
+            <p><strong>Simple meaning:</strong> A person who submits a petition to a court.</p>
+            <p><strong>Detailed meaning:</strong> A party requesting a court or authority to grant a particular legal remedy.</p>
+        </div>
+
+        <div class="term">
+            <h3>5. Respondent</h3>
+            <p><strong>Simple meaning:</strong> The party who responds to a petition or application.</p>
+            <p><strong>Detailed meaning:</strong> The person or authority against whom a petition or application is filed.</p>
+        </div>
+
+        <div class="term">
+            <h3>6. FIR</h3>
+            <p><strong>Simple meaning:</strong> First Information Report.</p>
+            <p><strong>Detailed meaning:</strong> Information recorded by police under the applicable criminal procedure law regarding a cognizable offence.</p>
+        </div>
+
+        <div class="term">
+            <h3>7. Bail</h3>
+            <p><strong>Simple meaning:</strong> Conditional release of an accused person from custody.</p>
+            <p><strong>Detailed meaning:</strong> Release subject to conditions imposed under the applicable law and by the competent authority or court.</p>
+        </div>
+
+        <div class="term">
+            <h3>8. Affidavit</h3>
+            <p><strong>Simple meaning:</strong> A written statement made under oath or affirmation.</p>
+            <p><strong>Detailed meaning:</strong> A formal written declaration of facts sworn or affirmed before an authorised person.</p>
+        </div>
+
+        <div class="term">
+            <h3>9. Jurisdiction</h3>
+            <p><strong>Simple meaning:</strong> The legal authority of a court to hear a case.</p>
+            <p><strong>Detailed meaning:</strong> The power of a court or authority to decide matters within its legally defined limits.</p>
+        </div>
+
+        <div class="term">
+            <h3>10. Litigation</h3>
+            <p><strong>Simple meaning:</strong> The process of resolving a dispute through court proceedings.</p>
+            <p><strong>Detailed meaning:</strong> Legal proceedings undertaken to resolve a dispute before a court or tribunal.</p>
+        </div>
+
+        <div class="term">
+            <h3>11. Evidence</h3>
+            <p><strong>Simple meaning:</strong> Information used to establish facts in a legal proceeding.</p>
+            <p><strong>Detailed meaning:</strong> Material or testimony that is relevant and admissible under the applicable law.</p>
+        </div>
+
+        <div class="term">
+            <h3>12. Appeal</h3>
+            <p><strong>Simple meaning:</strong> A request to a higher court to review a decision.</p>
+            <p><strong>Detailed meaning:</strong> A legal process through which an eligible party challenges a decision before an appellate court or authority.</p>
+        </div>
+
+        <div class="term">
+            <h3>13. Offence</h3>
+            <p><strong>Simple meaning:</strong> An act or omission punishable by law.</p>
+            <p><strong>Detailed meaning:</strong> Conduct defined as an offence under applicable criminal law.</p>
+        </div>
+
+        <div class="term">
+            <h3>14. Witness</h3>
+            <p><strong>Simple meaning:</strong> A person who gives information about relevant facts.</p>
+            <p><strong>Detailed meaning:</strong> A person who provides testimony or other evidence in a legal proceeding.</p>
+        </div>
+
+        <div class="term">
+            <h3>15. Legal Aid</h3>
+            <p><strong>Simple meaning:</strong> Legal assistance for people who qualify for it.</p>
+            <p><strong>Detailed meaning:</strong> Legal services provided under applicable legal aid laws and schemes, including advice and representation where available.</p>
+        </div>
+
+    </div>
+
+    <p id="noResults" style="display:none; text-align:center; padding:30px;">
+        No matching legal terms found.
+    </p>
+
+</main>
+
+<footer>
+    NyayaSetu | Bridging the gap between citizens and legal awareness.
+    <br>Educational information only.
+</footer>
+
+<script>
+function searchTerms() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let terms = document.querySelectorAll(".term");
+    let count = 0;
+
+    terms.forEach(function(term) {
+        let text = term.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+            term.style.display = "block";
+            count++;
+        } else {
+            term.style.display = "none";
+        }
+    });
+
+    document.getElementById("noResults").style.display =
+        count === 0 ? "block" : "none";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,510 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legal Articles | NyayaSetu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5ebdd;
+    color: #292522;
+    line-height: 1.6;
+}
+
+header {
+    background: #702b38;
+    color: white;
+    padding: 22px 8%;
+}
+
+header h1 {
+    color: #e5bd70;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+nav a:hover {
+    color: #e5bd70;
+}
+
+.hero {
+    background: #4d1e29;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h2 {
+    color: #e5bd70;
+    font-size: 30px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.search-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+input {
+    flex: 1;
+    min-width: 220px;
+    padding: 12px;
+    border: 1px solid #c9b9a6;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #702b38;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4d1e29;
+}
+
+button.active {
+    background: #c69a45;
+    color: #292522;
+}
+
+.articles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #fffcf6;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #c69a45;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+}
+
+.card h3 {
+    color: #702b38;
+    margin-bottom: 8px;
+}
+
+.category {
+    display: inline-block;
+    background: #f0dfc4;
+    color: #702b38;
+    padding: 4px 9px;
+    border-radius: 15px;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.card p {
+    margin-bottom: 10px;
+}
+
+.details {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e2d1ba;
+}
+
+.details.show {
+    display: block;
+}
+
+.history {
+    background: #fffcf6;
+    padding: 22px;
+    border-radius: 10px;
+    border-left: 5px solid #c69a45;
+    margin-top: 35px;
+}
+
+.history h2 {
+    color: #702b38;
+    margin-bottom: 10px;
+}
+
+.history li {
+    margin-left: 22px;
+    padding: 4px;
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: #702b38;
+}
+
+.message {
+    margin: 12px 0;
+    color: #702b38;
+    font-weight: bold;
+}
+
+footer {
+    background: #4d1e29;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>NyayaSetu</h1>
+    <p>Bridging the gap between citizens and legal awareness.</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rights.html">Fundamental Rights</a>
+        <a href="dictionary.html">Legal Dictionary</a>
+        <a href="awareness.html">Legal Awareness</a>
+        <a href="dsa.html">DSA Lab</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Explore Constitutional Articles</h2>
+    <p>Understand your rights through simple explanations.</p>
+</div>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Legal Article Library</h2>
+        <p>Search, explore and learn about important provisions of the Indian Constitution.</p>
+    </div>
+
+    <div class="search-area">
+        <input type="text" id="searchInput"
+        placeholder="Search by article number, title or keyword..."
+        oninput="displayArticles()">
+    </div>
+
+    <div class="filters">
+        <button class="active" onclick="filterCategory('All', this)">All</button>
+        <button onclick="filterCategory('Fundamental Rights', this)">Fundamental Rights</button>
+        <button onclick="filterCategory('Equality', this)">Equality</button>
+        <button onclick="filterCategory('Freedom', this)">Freedom</button>
+        <button onclick="filterCategory('Protection', this)">Protection</button>
+        <button onclick="filterCategory('Constitutional Remedies', this)">Remedies</button>
+    </div>
+
+    <div class="articles" id="articleContainer"></div>
+    <p class="message" id="resultMessage"></p>
+
+    <div class="history">
+        <h2>Recently Viewed Articles</h2>
+        <p>Articles you open will appear here, with the latest one first.</p>
+        <ol id="historyList">
+            <li>No articles viewed yet.</li>
+        </ol>
+        <p class="message" id="historyMessage"></p>
+    </div>
+
+</div>
+
+<footer>
+    <p>NyayaSetu | Legal Article Library</p>
+    <p>Educational information only. Not a substitute for professional legal advice.</p>
+</footer>
+
+<script>
+
+// ARRAY: Stores the legal articles.
+
+const articles = [
+{
+    number: "Article 14",
+    title: "Equality Before Law",
+    category: "Equality",
+    short: "Guarantees equality before the law and equal protection of the laws.",
+    detail: "Article 14 requires the State to treat people equally before the law. It also provides equal protection of the laws to everyone within the territory of India."
+},
+{
+    number: "Article 15",
+    title: "Prohibition of Discrimination",
+    category: "Equality",
+    short: "Prohibits certain forms of discrimination by the State.",
+    detail: "Article 15 prohibits discrimination by the State on grounds of religion, race, caste, sex or place of birth. The Constitution also permits specified special provisions for certain groups."
+},
+{
+    number: "Article 16",
+    title: "Equality in Public Employment",
+    category: "Equality",
+    short: "Provides equality of opportunity in matters of public employment.",
+    detail: "Article 16 guarantees equality of opportunity for citizens in matters relating to employment or appointment to public offices, subject to constitutional provisions."
+},
+{
+    number: "Article 17",
+    title: "Abolition of Untouchability",
+    category: "Equality",
+    short: "Abolishes untouchability and forbids its practice.",
+    detail: "Article 17 abolishes untouchability and makes its practice in any form punishable according to law."
+},
+{
+    number: "Article 19",
+    title: "Freedom Rights",
+    category: "Freedom",
+    short: "Protects specified freedoms of citizens, subject to reasonable restrictions.",
+    detail: "Article 19 protects freedoms including speech and expression, peaceful assembly, association, movement, residence and profession. These freedoms are subject to constitutionally permitted reasonable restrictions."
+},
+{
+    number: "Article 20",
+    title: "Protection in Respect of Conviction",
+    category: "Protection",
+    short: "Provides safeguards relating to criminal convictions.",
+    detail: "Article 20 provides protection against retrospective criminal punishment, double jeopardy and being compelled to be a witness against oneself."
+},
+{
+    number: "Article 21",
+    title: "Right to Life and Personal Liberty",
+    category: "Protection",
+    short: "Protects life and personal liberty except according to procedure established by law.",
+    detail: "Article 21 states that no person shall be deprived of life or personal liberty except according to procedure established by law. Courts have interpreted it to protect several important aspects of life and dignity."
+},
+{
+    number: "Article 21A",
+    title: "Right to Education",
+    category: "Protection",
+    short: "Provides free and compulsory education for children aged 6 to 14 years.",
+    detail: "Article 21A requires the State to provide free and compulsory education to all children between six and fourteen years of age in the manner determined by law."
+},
+{
+    number: "Article 23",
+    title: "Prohibition of Human Trafficking",
+    category: "Protection",
+    short: "Prohibits human trafficking, begar and similar forms of forced labour.",
+    detail: "Article 23 prohibits trafficking in human beings, begar and other similar forms of forced labour. Violations are punishable according to law."
+},
+{
+    number: "Article 24",
+    title: "Prohibition of Child Labour in Certain Work",
+    category: "Protection",
+    short: "Prohibits employment of children below 14 in factories, mines and hazardous employment.",
+    detail: "Article 24 prohibits employment of children below fourteen years of age in factories, mines or other hazardous employment."
+},
+{
+    number: "Article 25",
+    title: "Freedom of Religion",
+    category: "Fundamental Rights",
+    short: "Protects freedom of conscience and the right to profess, practise and propagate religion.",
+    detail: "Article 25 protects freedom of conscience and the right freely to profess, practise and propagate religion, subject to public order, morality, health and other constitutional provisions."
+},
+{
+    number: "Article 32",
+    title: "Constitutional Remedies",
+    category: "Constitutional Remedies",
+    short: "Provides the right to approach the Supreme Court for enforcement of Fundamental Rights.",
+    detail: "Article 32 guarantees the right to move the Supreme Court for enforcement of Fundamental Rights. The Court may issue appropriate directions, orders or writs."
+}
+];
+
+// STACK: Stores recently viewed articles.
+
+let recentStack = [];
+
+// Current category filter.
+
+let selectedCategory = "All";
+
+// Display articles using the array.
+
+function displayArticles() {
+
+    const search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    const container = document.getElementById("articleContainer");
+
+    let filtered = articles.filter(article => {
+
+        const matchesSearch =
+            article.number.toLowerCase().includes(search) ||
+            article.title.toLowerCase().includes(search) ||
+            article.short.toLowerCase().includes(search) ||
+            article.detail.toLowerCase().includes(search);
+
+        const matchesCategory =
+            selectedCategory === "All" ||
+            article.category === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    container.innerHTML = "";
+
+    if (filtered.length === 0) {
+        container.innerHTML =
+            '<p class="empty">No matching articles found.</p>';
+
+        document.getElementById("resultMessage").innerText =
+            "0 articles found.";
+        return;
+    }
+
+    filtered.forEach(article => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const heading = document.createElement("h3");
+        heading.textContent = article.number + " – " + article.title;
+
+        const category = document.createElement("span");
+        category.className = "category";
+        category.textContent = article.category;
+
+        const summary = document.createElement("p");
+        summary.textContent = article.short;
+
+        const readButton = document.createElement("button");
+        readButton.textContent = "Read More";
+
+        const details = document.createElement("div");
+        details.className = "details";
+
+        const detailText = document.createElement("p");
+        detailText.textContent = article.detail;
+
+        readButton.onclick = function() {
+
+            details.classList.toggle("show");
+
+            if (details.classList.contains("show")) {
+                readButton.textContent = "Read Less";
+                addToHistory(article);
+            } else {
+                readButton.textContent = "Read More";
+            }
+        };
+
+        details.appendChild(detailText);
+
+        card.appendChild(heading);
+        card.appendChild(category);
+        card.appendChild(summary);
+        card.appendChild(readButton);
+        card.appendChild(details);
+
+        container.appendChild(card);
+    });
+
+    document.getElementById("resultMessage").innerText =
+        filtered.length + " article(s) found.";
+}
+
+// Category filtering.
+
+function filterCategory(category, button) {
+
+    selectedCategory = category;
+
+    document.querySelectorAll(".filters button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    displayArticles();
+}
+
+// STACK: Push recently viewed article to the top.
+
+function addToHistory(article) {
+
+    recentStack = recentStack.filter(
+        item => item.number !== article.number
+    );
+
+    recentStack.push(article);
+
+    // Keep only the latest 5 articles.
+    if (recentStack.length > 5) {
+        recentStack.shift();
+    }
+
+    displayHistory();
+}
+
+// Display stack in Last In, First Out order.
+
+function displayHistory() {
+
+    const historyList = document.getElementById("historyList");
+
+    historyList.innerHTML = "";
+
+    if (recentStack.length === 0) {
+        historyList.innerHTML = "<li>No articles viewed yet.</li>";
+        return;
+    }
+
+    const reversedHistory = recentStack.slice().reverse();
+
+    reversedHistory.forEach(article => {
+
+        const item = document.createElement("li");
+
+        item.textContent = article.number + " – " + article.title;
+
+        historyList.appendChild(item);
+    });
+
+    document.getElementById("historyMessage").innerText =
+        "Stack updated: latest viewed article appears first.";
+}
+
+// Initial display.
+
+displayArticles();
+
+</script>
+
+</body>
+</html>
+```

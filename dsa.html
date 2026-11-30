@@ -1,0 +1,800 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA Lab | NyayaSetu</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5ebdd;
+    color: #292522;
+    line-height: 1.6;
+}
+
+header {
+    background: #702b38;
+    color: #fffcf6;
+    padding: 22px 8%;
+}
+
+header h1 {
+    color: #e5bd70;
+    margin-bottom: 5px;
+}
+
+nav {
+    margin-top: 12px;
+}
+
+nav a {
+    color: #fffcf6;
+    text-decoration: none;
+    margin-right: 18px;
+}
+
+nav a:hover {
+    color: #e5bd70;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+    background: #4d1e29;
+    color: white;
+}
+
+.hero h2 {
+    color: #e5bd70;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section {
+    background: #fffcf6;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #c69a45;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.section h2 {
+    color: #702b38;
+    margin-bottom: 8px;
+}
+
+.description {
+    margin-bottom: 15px;
+    color: #665b54;
+}
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+input {
+    padding: 11px;
+    border: 1px solid #c9b9a6;
+    border-radius: 6px;
+    min-width: 150px;
+    flex: 1;
+}
+
+button {
+    background: #702b38;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #4d1e29;
+}
+
+.display {
+    background: #f5ebdd;
+    border: 1px solid #e2d1ba;
+    border-radius: 8px;
+    padding: 15px;
+    min-height: 65px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.display span {
+    display: inline-block;
+    background: #702b38;
+    color: white;
+    padding: 9px 14px;
+    border-radius: 6px;
+    margin: 5px;
+}
+
+.message {
+    color: #702b38;
+    font-weight: bold;
+    margin-top: 12px;
+    min-height: 24px;
+}
+
+.connection {
+    background: #f5ebdd;
+    padding: 17px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.connection h3 {
+    color: #702b38;
+    margin-bottom: 7px;
+}
+
+.connection a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #702b38;
+    font-weight: bold;
+}
+
+.connection a:hover {
+    color: #c69a45;
+}
+
+footer {
+    text-align: center;
+    background: #4d1e29;
+    color: white;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 20px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .section {
+        padding: 17px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>NyayaSetu</h1>
+    <p>Bridging the gap between citizens and legal awareness.</p>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="articles.html">Legal Articles</a>
+        <a href="rights.html">Fundamental Rights</a>
+        <a href="dictionary.html">Legal Dictionary</a>
+        <a href="quiz.html">Knowledge Hub</a>
+    </nav>
+</header>
+
+<div class="hero">
+    <h2>Interactive DSA Lab</h2>
+    <p>Explore Data Structures through simple interactive demonstrations.</p>
+</div>
+
+<div class="container">
+
+    <div class="intro">
+        <h2>Learn by Doing</h2>
+        <p>Perform operations and understand how different data structures work.</p>
+    </div>
+
+    <!-- ARRAY -->
+
+    <div class="section">
+        <h2>1. Array</h2>
+
+        <p class="description">
+            An array stores elements in a sequence.
+            Each element can be accessed using its index, starting from 0.
+        </p>
+
+        <div class="controls">
+            <input type="number" id="arrayValue" placeholder="Enter a number">
+            <input type="number" id="arrayIndex" placeholder="Enter index">
+        </div>
+
+        <div class="controls">
+            <button onclick="arrayInsert()">Insert</button>
+            <button onclick="arrayDelete()">Delete at Index</button>
+            <button onclick="arraySearch()">Search</button>
+            <button onclick="arrayDisplay()">Display</button>
+        </div>
+
+        <div class="display" id="arrayDisplay">
+            Array is empty.
+        </div>
+
+        <p class="message" id="arrayMessage"></p>
+    </div>
+
+    <!-- STACK -->
+
+    <div class="section">
+        <h2>2. Stack</h2>
+
+        <p class="description">
+            A stack follows LIFO (Last In, First Out).
+            The last element inserted is removed first.
+        </p>
+
+        <div class="controls">
+            <input type="number" id="stackValue" placeholder="Enter a number">
+        </div>
+
+        <div class="controls">
+            <button onclick="pushStack()">Push</button>
+            <button onclick="popStack()">Pop</button>
+            <button onclick="peekStack()">Peek</button>
+            <button onclick="displayStack()">Display</button>
+        </div>
+
+        <div class="display" id="stackDisplay">
+            Stack is empty.
+        </div>
+
+        <p class="message" id="stackMessage"></p>
+    </div>
+
+    <!-- QUEUE -->
+
+    <div class="section">
+        <h2>3. Queue</h2>
+
+        <p class="description">
+            A queue follows FIFO (First In, First Out).
+            The first element inserted is removed first.
+        </p>
+
+        <div class="controls">
+            <input type="number" id="queueValue" placeholder="Enter a number">
+        </div>
+
+        <div class="controls">
+            <button onclick="enqueue()">Enqueue</button>
+            <button onclick="dequeue()">Dequeue</button>
+            <button onclick="displayQueue()">Display</button>
+        </div>
+
+        <div class="display" id="queueDisplay">
+            Queue is empty.
+        </div>
+
+        <p class="message" id="queueMessage"></p>
+    </div>
+
+    <!-- LINKED LIST -->
+
+    <div class="section">
+        <h2>4. Singly Linked List</h2>
+
+        <p class="description">
+            A linked list consists of nodes. Each node stores data
+            and a link to the next node.
+        </p>
+
+        <div class="controls">
+            <input type="number" id="listValue" placeholder="Enter a number">
+        </div>
+
+        <div class="controls">
+            <button onclick="insertBeginning()">Insert at Beginning</button>
+            <button onclick="insertEnd()">Insert at End</button>
+            <button onclick="deleteNode()">Delete Value</button>
+            <button onclick="searchNode()">Search</button>
+            <button onclick="displayList()">Traverse</button>
+        </div>
+
+        <div class="display" id="listDisplay">
+            Linked List is empty.
+        </div>
+
+        <p class="message" id="listMessage"></p>
+    </div>
+
+    <!-- DSA APPLICATION IN NYAYASETU -->
+
+    <div class="section">
+        <h2>How DSA Is Applied in NyayaSetu</h2>
+
+        <p class="description">
+            Data Structures are not just theoretical concepts.
+            They can also help organise and manage information in our portal.
+        </p>
+
+        <div class="connection">
+            <h3>1. Array – Legal Articles Library</h3>
+            <p>
+                NyayaSetu uses an array to store constitutional articles.
+                Visitors can search, filter and explore the available articles.
+            </p>
+            <p><strong>Operations used:</strong> Searching, filtering and displaying.</p>
+            <a href="articles.html">Explore Legal Articles →</a>
+        </div>
+
+        <div class="connection">
+            <h3>2. Stack – Recently Viewed Articles</h3>
+            <p>
+                When visitors open articles, the recently viewed articles
+                are stored in a stack. The latest viewed article appears first.
+            </p>
+            <p><strong>Concept:</strong> LIFO – Last In, First Out.</p>
+            <p><strong>Implemented in:</strong> Legal Articles page.</p>
+        </div>
+
+        <div class="connection">
+            <h3>3. Queue – Legal Help Request Processing</h3>
+            <p>
+                A queue can organise legal help requests in the order
+                they are received, so earlier requests are considered first.
+            </p>
+            <p><strong>Concept:</strong> FIFO – First In, First Out.</p>
+            <p><strong>Demonstration:</strong> Interactive Queue above.</p>
+        </div>
+
+        <div class="connection">
+            <h3>4. Linked List – Related Legal Topics</h3>
+            <p>
+                A linked list can connect related legal topics.
+                Visitors can navigate through connected topics one by one.
+            </p>
+            <p><strong>Demonstration:</strong> Interactive Linked List above.</p>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>NyayaSetu | Interactive DSA Lab</p>
+    <p>Educational information only. Not a substitute for professional legal advice.</p>
+</footer>
+
+<script>
+
+// ========================
+// ARRAY
+// ========================
+
+let arr = [];
+
+function showArray() {
+
+    let output = document.getElementById("arrayDisplay");
+
+    if (arr.length === 0) {
+        output.innerHTML = "Array is empty.";
+        return;
+    }
+
+    output.innerHTML = arr.map((value, index) =>
+        `<span>Index ${index}: ${value}</span>`
+    ).join("");
+}
+
+function arrayInsert() {
+
+    let value = document.getElementById("arrayValue").value;
+
+    if (value === "") {
+        document.getElementById("arrayMessage").innerText =
+            "Please enter a number.";
+        return;
+    }
+
+    arr.push(Number(value));
+
+    document.getElementById("arrayMessage").innerText =
+        "Element inserted successfully.";
+
+    document.getElementById("arrayValue").value = "";
+
+    showArray();
+}
+
+function arrayDelete() {
+
+    let input = document.getElementById("arrayIndex").value;
+    let index = Number(input);
+
+    if (input === "" || !Number.isInteger(index) ||
+        index < 0 || index >= arr.length) {
+
+        document.getElementById("arrayMessage").innerText =
+            "Please enter a valid index.";
+
+        return;
+    }
+
+    arr.splice(index, 1);
+
+    document.getElementById("arrayMessage").innerText =
+        "Element deleted successfully.";
+
+    showArray();
+}
+
+function arraySearch() {
+
+    let value = document.getElementById("arrayValue").value;
+
+    if (value === "") {
+        document.getElementById("arrayMessage").innerText =
+            "Enter a number to search.";
+        return;
+    }
+
+    let index = arr.indexOf(Number(value));
+
+    document.getElementById("arrayMessage").innerText =
+        index === -1 ?
+        "Element not found." :
+        "Element found at index " + index + ".";
+}
+
+function arrayDisplay() {
+
+    showArray();
+
+    document.getElementById("arrayMessage").innerText =
+        "Array displayed.";
+}
+
+// ========================
+// STACK
+// ========================
+
+let stack = [];
+
+function showStack() {
+
+    let output = document.getElementById("stackDisplay");
+
+    if (stack.length === 0) {
+        output.innerHTML = "Stack is empty.";
+        return;
+    }
+
+    output.innerHTML = stack.slice().reverse().map(value =>
+        `<span>${value}</span>`
+    ).join("");
+}
+
+function pushStack() {
+
+    let value = document.getElementById("stackValue").value;
+
+    if (value === "") {
+        document.getElementById("stackMessage").innerText =
+            "Please enter a number.";
+        return;
+    }
+
+    stack.push(Number(value));
+
+    document.getElementById("stackValue").value = "";
+
+    document.getElementById("stackMessage").innerText =
+        "Element pushed onto the stack.";
+
+    showStack();
+}
+
+function popStack() {
+
+    if (stack.length === 0) {
+        document.getElementById("stackMessage").innerText =
+            "Stack Underflow! Nothing to remove.";
+        return;
+    }
+
+    let removed = stack.pop();
+
+    document.getElementById("stackMessage").innerText =
+        "Removed element: " + removed;
+
+    showStack();
+}
+
+function peekStack() {
+
+    let message = stack.length === 0 ?
+        "Stack is empty." :
+        "Top element: " + stack[stack.length - 1];
+
+    document.getElementById("stackMessage").innerText = message;
+}
+
+function displayStack() {
+
+    showStack();
+
+    document.getElementById("stackMessage").innerText =
+        "Stack displayed. Top element appears first.";
+}
+
+// ========================
+// QUEUE
+// ========================
+
+let queue = [];
+
+function showQueue() {
+
+    let output = document.getElementById("queueDisplay");
+
+    if (queue.length === 0) {
+        output.innerHTML = "Queue is empty.";
+        return;
+    }
+
+    output.innerHTML = queue.map(value =>
+        `<span>${value}</span>`
+    ).join("");
+}
+
+function enqueue() {
+
+    let value = document.getElementById("queueValue").value;
+
+    if (value === "") {
+        document.getElementById("queueMessage").innerText =
+            "Please enter a number.";
+        return;
+    }
+
+    queue.push(Number(value));
+
+    document.getElementById("queueValue").value = "";
+
+    document.getElementById("queueMessage").innerText =
+        "Element added to the rear of the queue.";
+
+    showQueue();
+}
+
+function dequeue() {
+
+    if (queue.length === 0) {
+        document.getElementById("queueMessage").innerText =
+            "Queue is empty. Nothing to remove.";
+        return;
+    }
+
+    let removed = queue.shift();
+
+    document.getElementById("queueMessage").innerText =
+        "Removed element: " + removed;
+
+    showQueue();
+}
+
+function displayQueue() {
+
+    showQueue();
+
+    document.getElementById("queueMessage").innerText =
+        "Queue displayed. Front element appears first.";
+}
+
+// ========================
+// LINKED LIST
+// ========================
+
+class Node {
+
+    constructor(data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+let head = null;
+
+function insertBeginning() {
+
+    let value = document.getElementById("listValue").value;
+
+    if (value === "") {
+        document.getElementById("listMessage").innerText =
+            "Please enter a number.";
+        return;
+    }
+
+    let newNode = new Node(Number(value));
+
+    newNode.next = head;
+    head = newNode;
+
+    document.getElementById("listValue").value = "";
+
+    document.getElementById("listMessage").innerText =
+        "Node inserted at the beginning.";
+
+    displayList();
+}
+
+function insertEnd() {
+
+    let value = document.getElementById("listValue").value;
+
+    if (value === "") {
+        document.getElementById("listMessage").innerText =
+            "Please enter a number.";
+        return;
+    }
+
+    let newNode = new Node(Number(value));
+
+    if (head === null) {
+        head = newNode;
+    } else {
+
+        let current = head;
+
+        while (current.next !== null) {
+            current = current.next;
+        }
+
+        current.next = newNode;
+    }
+
+    document.getElementById("listValue").value = "";
+
+    document.getElementById("listMessage").innerText =
+        "Node inserted at the end.";
+
+    displayList();
+}
+
+function deleteNode() {
+
+    let value = document.getElementById("listValue").value;
+
+    if (value === "") {
+        document.getElementById("listMessage").innerText =
+            "Enter a value to delete.";
+        return;
+    }
+
+    let number = Number(value);
+
+    if (head === null) {
+        document.getElementById("listMessage").innerText =
+            "Linked List is empty.";
+        return;
+    }
+
+    if (head.data === number) {
+
+        head = head.next;
+
+    } else {
+
+        let current = head;
+
+        while (current.next !== null &&
+               current.next.data !== number) {
+
+            current = current.next;
+        }
+
+        if (current.next === null) {
+
+            document.getElementById("listMessage").innerText =
+                "Value not found.";
+
+            return;
+        }
+
+        current.next = current.next.next;
+    }
+
+    document.getElementById("listValue").value = "";
+
+    document.getElementById("listMessage").innerText =
+        "Node deleted successfully.";
+
+    displayList();
+}
+
+function searchNode() {
+
+    let value = document.getElementById("listValue").value;
+
+    if (value === "") {
+        document.getElementById("listMessage").innerText =
+            "Enter a value to search.";
+        return;
+    }
+
+    let current = head;
+    let position = 0;
+
+    while (current !== null) {
+
+        if (current.data === Number(value)) {
+
+            document.getElementById("listMessage").innerText =
+                "Value found at position " + position + ".";
+
+            return;
+        }
+
+        current = current.next;
+        position++;
+    }
+
+    document.getElementById("listMessage").innerText =
+        "Value not found.";
+}
+
+function displayList() {
+
+    let output = document.getElementById("listDisplay");
+
+    if (head === null) {
+        output.innerHTML = "Linked List is empty.";
+        return;
+    }
+
+    let current = head;
+    let result = "";
+
+    while (current !== null) {
+
+        result += `<span>${current.data}</span> → `;
+
+        current = current.next;
+    }
+
+    output.innerHTML = result + "NULL";
+}
+
+</script>
+
+</body>
+</html>
+```

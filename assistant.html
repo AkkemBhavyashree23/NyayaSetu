@@ -1,0 +1,511 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Legal Assistant | NyayaSetu</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f5ebdd;
+    color: #292522;
+}
+
+header {
+    background: #4d1e29;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #e3bd72;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+.hero {
+    background: #702b38;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.hero h1 {
+    color: #e3bd72;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.chat-box {
+    background: #fffaf2;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.chat-header {
+    background: #4d1e29;
+    color: white;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.icon {
+    background: #702b38;
+    color: #e3bd72;
+    border: 1px solid #c69a45;
+    border-radius: 50%;
+    width: 43px;
+    height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+}
+
+.status {
+    color: #b8e2bd;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.clear-btn {
+    margin-left: auto;
+    background: transparent;
+    color: white;
+    border: 1px solid #d4b8ae;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.messages {
+    padding: 22px;
+    min-height: 280px;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    max-width: 85%;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.bot {
+    background: #f0e4d5;
+    border-bottom-left-radius: 2px;
+}
+
+.user {
+    background: #702b38;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 2px;
+}
+
+.suggestions {
+    padding: 0 22px 20px;
+}
+
+.suggestions h3 {
+    color: #702b38;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.question-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 12px;
+    margin-bottom: 9px;
+    background: white;
+    border: 1px solid #e4d3c1;
+    border-radius: 7px;
+    color: #702b38;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.question-btn:hover {
+    background: #f5ebdd;
+}
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    padding: 18px;
+    border-top: 1px solid #eadfce;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: 1px solid #d8c8b7;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #702b38;
+}
+
+.send-btn {
+    background: #702b38;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 0 20px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.send-btn:hover {
+    background: #4d1e29;
+}
+
+.disclaimer {
+    text-align: center;
+    font-size: 12px;
+    color: #71665e;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+footer {
+    background: #4d1e29;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+}
+
+@media(max-width: 500px) {
+    nav a {
+        margin-left: 8px;
+        font-size: 13px;
+    }
+
+    .message {
+        max-width: 95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚖ NyayaSetu</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="rights.html">Rights</a>
+        <a href="dictionary.html">Dictionary</a>
+        <a href="legalaid.html">Legal Aid</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Your Legal Awareness Assistant</h1>
+    <p>Understand your rights. Find your way forward.</p>
+</section>
+
+<main class="container">
+
+<div class="chat-box">
+
+    <div class="chat-header">
+        <div class="icon">⚖</div>
+
+        <div>
+            <h3>Nyaya Assistant</h3>
+            <div class="status">● Ready to help</div>
+        </div>
+
+        <button class="clear-btn" onclick="clearChat()">
+            Clear Chat
+        </button>
+    </div>
+
+    <div class="messages" id="messages">
+        <div class="message bot">
+            Namaste! Welcome to NyayaSetu.
+
+            I can help you understand basic legal concepts,
+            Fundamental Rights and legal procedures.
+
+            What would you like to learn today?
+        </div>
+    </div>
+
+    <div class="suggestions">
+        <h3>Suggested Questions</h3>
+
+        <button class="question-btn" onclick="askQuestion('What are my Fundamental Rights?')">
+            What are my Fundamental Rights?
+        </button>
+
+        <button class="question-btn" onclick="askQuestion('How can I get free legal aid?')">
+            How can I get free legal aid?
+        </button>
+
+        <button class="question-btn" onclick="askQuestion('What should I do if I face cyber fraud?')">
+            What should I do if I face cyber fraud?
+        </button>
+
+        <button class="question-btn" onclick="askQuestion('What is an FIR?')">
+            What is an FIR?
+        </button>
+    </div>
+
+    <div class="input-area">
+        <input
+            type="text"
+            id="userInput"
+            placeholder="Type your legal-awareness question..."
+        >
+
+        <button class="send-btn" onclick="sendMessage()">
+            ➤
+        </button>
+    </div>
+
+    <div class="disclaimer">
+        Demo knowledge base. Responses are for general educational
+        awareness only and are not a substitute for professional legal advice.
+        Please do not enter confidential personal information.
+    </div>
+
+</div>
+</main>
+
+<footer>
+    NyayaSetu | Bridging the gap between citizens and legal awareness.
+</footer>
+
+<script>
+
+function addMessage(text, type) {
+    const messages = document.getElementById("messages");
+
+    const message = document.createElement("div");
+    message.className = "message " + type;
+    message.textContent = text;
+
+    messages.appendChild(message);
+    messages.scrollTop = messages.scrollHeight;
+}
+
+function getAnswer(question) {
+
+    const q = question.toLowerCase().trim();
+
+    // Fundamental Rights
+    if (
+        q.includes("fundamental") ||
+        q.includes("right") ||
+        q.includes("equality") ||
+        q.includes("freedom") ||
+        q.includes("exploitation")
+    ) {
+        return "Fundamental Rights are basic rights guaranteed by Part III of the Indian Constitution.\n\nThey include:\n1. Right to Equality\n2. Right to Freedom\n3. Right Against Exploitation\n4. Right to Freedom of Religion\n5. Cultural and Educational Rights\n6. Right to Constitutional Remedies.\n\nThese rights are subject to constitutional provisions and applicable restrictions.\n\nExplore the Fundamental Rights section of NyayaSetu to learn more.";
+    }
+
+    // Legal Aid
+    if (
+        q.includes("legal aid") ||
+        q.includes("free lawyer") ||
+        q.includes("legal help") ||
+        q.includes("lawyer") ||
+        q.includes("legal assistance")
+    ) {
+        return "Free legal aid helps eligible people access legal advice and assistance without paying for covered services.\n\nYou can approach NALSA, your State Legal Services Authority or your District Legal Services Authority.\n\nNational Legal Aid Helpline: 15100\n\nOfficial website: https://nalsa.gov.in/";
+    }
+
+    // Cybercrime
+    if (
+        q.includes("cyber") ||
+        q.includes("fraud") ||
+        q.includes("online scam") ||
+        q.includes("hacked") ||
+        q.includes("otp")
+    ) {
+        return "If you face cyber financial fraud:\n\n1. Contact your bank or payment provider immediately.\n2. Report it promptly through helpline 1930.\n3. Submit a complaint at https://cybercrime.gov.in/.\n4. Preserve relevant transaction details and messages.\n\nNever share your OTP, password or banking PIN.";
+    }
+
+    // FIR
+    if (
+        q.includes("fir") ||
+        q.includes("police complaint") ||
+        q.includes("first information report")
+    ) {
+        return "FIR stands for First Information Report. It is a record made by police when information about a cognizable offence is given under the applicable criminal procedure law.\n\nYou can approach a police station to report an incident. For guidance about a particular case, consult a qualified legal professional.";
+    }
+
+    // Article 21
+    if (
+        q.includes("article 21") ||
+        q.includes("right to life") ||
+        q.includes("personal liberty")
+    ) {
+        return "Article 21 of the Indian Constitution protects the right to life and personal liberty.\n\nIt states that no person shall be deprived of life or personal liberty except according to procedure established by law.\n\nCourts have interpreted this right to include several protections.";
+    }
+
+    // Constitution
+    if (q.includes("constitution")) {
+        return "The Constitution of India is the supreme law of the country.\n\nIt establishes the structure of government, defines powers and responsibilities, and protects people's rights.\n\nIt came into effect on 26 January 1950.";
+    }
+
+    // Bail
+    if (
+        q.includes("bail") ||
+        q.includes("release from custody")
+    ) {
+        return "Bail is the conditional release of a person accused or detained in a criminal case, subject to applicable legal provisions and conditions.\n\nWhether bail is available depends on the offence and circumstances. A lawyer can explain the options in a particular case.";
+    }
+
+    // Consumer Rights
+    if (
+        q.includes("consumer") ||
+        q.includes("defective product") ||
+        q.includes("seller") ||
+        q.includes("refund")
+    ) {
+        return "Consumer protection laws safeguard people who purchase goods and services.\n\nThey provide rights and remedies relating to defective products, deficient services and unfair trade practices.\n\nYou can learn more in the Consumer Rights topic of NyayaSetu's Legal Awareness Library.";
+    }
+
+    // Women Rights
+    if (
+        q.includes("women rights") ||
+        q.includes("woman rights") ||
+        q.includes("domestic violence")
+    ) {
+        return "Indian law provides several protections for women, including legal safeguards against domestic violence, workplace sexual harassment and certain forms of discrimination.\n\nThe applicable remedies depend on the situation. A Legal Services Authority can help eligible people access legal assistance.";
+    }
+
+    // Children's Rights
+    if (
+        q.includes("children rights") ||
+        q.includes("child rights") ||
+        q.includes("child labour")
+    ) {
+        return "Children have legal protections in India, including safeguards against exploitation and hazardous child labour.\n\nThe Constitution and various laws protect children's welfare, education and safety.";
+    }
+
+    // Greeting
+    if (
+        q === "hi" ||
+        q === "hello" ||
+        q.includes("namaste") ||
+        q.includes("good morning") ||
+        q.includes("good evening")
+    ) {
+        return "Namaste! Welcome to NyayaSetu.\n\nYou can ask me about Fundamental Rights, Article 21, legal aid, cybercrime, FIR, bail and consumer rights.\n\nWhat would you like to learn?";
+    }
+
+    // Thanks
+    if (
+        q.includes("thank") ||
+        q.includes("thanks")
+    ) {
+        return "You're welcome! I'm glad NyayaSetu could help you understand the topic.";
+    }
+
+    // Unknown question
+    return "Thank you for your question.\n\nI don't have a verified answer for this topic in my current demo knowledge base.\n\nTry asking about:\n• Fundamental Rights\n• Article 21\n• Free Legal Aid\n• Cybercrime\n• FIR\n• Bail\n• Consumer Rights\n• Women's Rights\n• Children's Rights\n\nFor specific legal advice, please contact a qualified legal professional or a Legal Services Authority.";
+}
+
+function askQuestion(question) {
+
+    addMessage(question, "user");
+
+    const answer = getAnswer(question);
+
+    setTimeout(function() {
+        addMessage(answer, "bot");
+    }, 300);
+}
+
+function sendMessage() {
+
+    const input = document.getElementById("userInput");
+
+    const question = input.value.trim();
+
+    if (question === "") {
+        return;
+    }
+
+    askQuestion(question);
+
+    input.value = "";
+    input.focus();
+}
+
+function clearChat() {
+
+    const messages = document.getElementById("messages");
+
+    messages.innerHTML = `
+        <div class="message bot">
+            Namaste! Welcome to NyayaSetu.
+
+            I can help you understand basic legal concepts,
+            Fundamental Rights and legal procedures.
+
+            What would you like to learn today?
+        </div>
+    `;
+}
+
+// Send message using Enter key
+document.getElementById("userInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```

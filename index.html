@@ -1,0 +1,299 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaSetu | Legal Awareness Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: #fffcf6;
+            color: #292522;
+        }
+
+        header {
+            background: #702b38;
+            color: #fffaf0;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #e3bd72;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #e3bd72;
+        }
+
+        .hero {
+            background: #702b38;
+            color: white;
+            padding: 90px 8%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 43px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #e3bd72;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .hero button {
+            margin-top: 28px;
+            padding: 14px 28px;
+            background: #c69a45;
+            color: #292522;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background: #e3bd72;
+        }
+
+        .section {
+            padding: 65px 8%;
+            text-align: center;
+            scroll-margin-top: 20px;
+        }
+
+        .section h2 {
+            color: #702b38;
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .section-intro {
+            color: #6b625c;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            display: block;
+            background: white;
+            padding: 28px 22px;
+            border: 1px solid #eadfce;
+            border-radius: 10px;
+            text-align: left;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: #c69a45;
+        }
+
+        .card .symbol {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #702b38;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #6b625c;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .about {
+            background: #f5ebdd;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.9;
+        }
+
+        footer {
+            background: #4d1e29;
+            color: white;
+            text-align: center;
+            padding: 28px 15px;
+            line-height: 1.8;
+        }
+
+        footer span {
+            color: #e3bd72;
+        }
+
+        @media(max-width: 600px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">⚖ NyayaSetu</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="rights.html">Fundamental Rights</a>
+        <a href="dictionary.html">Legal Dictionary</a>
+        <a href="#features">Explore</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <h1>Justice Begins With <span>Awareness</span></h1>
+
+    <p>
+        Bridging the gap between citizens and legal awareness.
+        Discover your rights, understand the law and learn
+        how to access legal assistance through one platform.
+    </p>
+
+    <button onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+        Explore NyayaSetu →
+    </button>
+
+</section>
+
+<section class="section" id="features">
+
+    <h2>Explore NyayaSetu</h2>
+
+    <p class="section-intro">
+        Knowledge of your rights is the first step towards justice.
+    </p>
+
+    <div class="cards">
+
+        <a href="rights.html" class="card">
+            <div class="symbol">📜</div>
+            <h3>Fundamental Rights</h3>
+            <p>Understand the fundamental rights guaranteed by the Indian Constitution.</p>
+        </a>
+
+        <a href="dictionary.html" class="card">
+            <div class="symbol">📖</div>
+            <h3>Legal Dictionary</h3>
+            <p>Learn important legal words and their meanings in simple language.</p>
+        </a>
+
+        <a href="awareness.html" class="card">
+            <div class="symbol">🏛️</div>
+            <h3>Legal Awareness</h3>
+            <p>Explore consumer, women's, children's, cyber and labour rights.</p>
+        </a>
+
+        <a href="legalaid.html" class="card">
+            <div class="symbol">🤝</div>
+            <h3>Legal Aid</h3>
+            <p>Discover free legal aid services and official assistance resources.</p>
+        </a>
+
+        <a href="assistant.html" class="card">
+            <div class="symbol">🤖</div>
+            <h3>AI Legal Assistant</h3>
+            <p>Explore general legal information through an interactive assistant.</p>
+        </a>
+
+        <a href="quiz.html" class="card">
+            <div class="symbol">🧠</div>
+            <h3>Knowledge Hub</h3>
+            <p>Test your legal awareness through interactive quizzes.</p>
+        </a>
+
+        <a href="dsa.html" class="card">
+            <div class="symbol">💻</div>
+            <h3>DSA Lab</h3>
+            <p>Explore arrays, stacks, queues and linked lists through interactive demonstrations.</p>
+        </a>
+
+        <a href="articles.html" class="card">
+            <div class="symbol">📚</div>
+            <h3>Legal Articles</h3>
+            <p>Explore important articles of the Indian Constitution with simple explanations.</p>
+        </a>
+
+    </div>
+
+</section>
+
+<section class="section about" id="about">
+
+    <h2>About NyayaSetu</h2>
+
+    <p>
+        NyayaSetu is a legal aid and rights awareness portal
+        designed to make basic legal knowledge accessible
+        to the general public. With English and Kannada
+        language support, the platform aims to simplify
+        legal concepts and encourage informed citizens.
+    </p>
+
+</section>
+
+<footer>
+
+    <p><span>NyayaSetu</span> | Bridging the gap between citizens and legal awareness.</p>
+
+    <p>Available in English and Kannada</p>
+
+    <p>Educational information only. Not a substitute for professional legal advice.</p>
+
+</footer>
+
+</body>
+</html>
+```
